@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio Website - SPS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.js">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    
+    
+
+<body id="top">
+
+  <audio id="ding-sound" src="https://www.myinstants.com/media/sounds/message-pop-alert.mp3" preload="auto"></audio>
+    <div id="header">
+    <div class="container">
+      <nav>
+        <!-- Replace absolute Windows paths with relative URLs when deploying -->
+        <img src="Screenshot 2025-06-04 100621.png" class="logo" alt="Portfolio Logo" />
+        
+        <body class="dark-mode">
+  <!-- 🌙 Your Dark Mode Portfolio -->
+  <div id="dark-portfolio" class="portfolio-section">
+    <h1>🌑 Welcome to My Dark Portfolio</h1>
+    <p>This is the dark version of my portfolio.</p>
+  </div>
+
+  <!-- ☀️ Your Light Mode Portfolio -->
+  <div id="light-portfolio" class="portfolio-section hidden">
+    <h1>🌞 Welcome to My Light Portfolio</h1>
+    <p>This is the light version of my portfolio.</p>
+  </div>
+
+  <!-- 🌙 / ☀️ Toggle Button -->
+  <button id="theme-toggle" aria-label="Toggle Theme">🌙</button>
+
+        <ul id="sidemenu">
+          <li><a href="#header" class="active">Home</a></li>
+          <li><a href="#About">About</a></li>
+          <li><a href="#services">Service</a></li>
+          <li><a href="#Portfolio">Portfolio</a></li>
+          <li><a href="#Achivements">Achivements</a></li>
+          <li><a href="#contact">Contact</a></li>
+
+          </ul>
+        <i class="fas fa-times" onclick="closemenu()"></i>
+        <i class="fas fa-bars"  onclick="openmenu()"></i>
+
+        
+      </nav>
+
+      <div class="typing-container">
+  <span class="typing-text" id="typing"></span>
+</div>
+
+
+      <div class="header-text">
+        <h1>Hi, I'm <span>Shakti</span> <br />Prasad Swain from Odisha</h1>
+      </div>
+
+      <!-- Profile Circle -->
+      <div class="profile-circle">
+        <img src="IMG_0391.JPG" alt="Profile Photo" />
+      </div>
+    </div>
+  </div>
+
+
+<!-------- ABOUT -------->
+<div id="About">
+  <div class="container">
+    <div class="row">
+      
+      <!-- Profile Image -->
+      <div class="about-col-1">
+        <div class="img-frame">
+          <img src="20250714_214604.jpg" alt="Profile Photo">
+          <!-- Replace with actual relative path for deployment -->
+        </div>
+      </div>
+
+      <!-- About Text Content -->
+      <div class="about-col-2">
+        <h1 class="sub-title">About Me</h1>
+        <p>
+          I am currently pursuing BTech in Computer Science and Engineering (CSE) with a specialization in Artificial Intelligence and Machine Learning at C.V. Raman Global University. Passionate about leveraging data, algorithms, and cutting-edge technologies to solve complex problems, I am eager to contribute to innovations in the tech industry. With a strong foundation in programming, data structures, and machine learning, I am actively seeking opportunities to apply my skills in real-world projects and further develop my expertise.
+        </p>
+
+        <div class="tab-titles">
+          <p class="tab-links active-link" onclick="openTab('skills')">Skills</p>
+          <p class="tab-links" onclick="openTab('education')">Education</p>
+        </div>
+
+        <div class="tab-contents active-tab" id="skills">
+          <ul>
+            <li><span>UI/UX</span><br>Design Web/App Interfaces</li>
+            <li><span>Web Development</span><br>Build Responsive Websites</li>
+            <li><span>Graphic Design</span><br>Posters and Visual Content</li>
+          </ul>
+        </div>
+
+        <div class="tab-contents" id="education">
+          <ul>
+            <li><span>B.Tech - CSE</span><br>C V Raman Global University, 2021 - 2025</li>
+            <li><span>12th Standard</span><br>Kendriya Vidyalaya No:- 1, 2021 - 2022</li>
+            <li><span>10th Standard</span><br>Kendriya Vidyalaya No:- 1, 2020</li>
+          </ul>
+        </div>
+
+      </div> <!-- End about-col-2 -->
+
+    </div> <!-- End row -->
+  </div> <!-- End container -->
+</div> <!-- End About -->
+
+
+
+
+<!-- Services Section with AOS Animation -->
+<div id="services">
+  <div class="container" data-aos="fade-up">
+    <h1 class="sub-title">My Services</h1>
+
+    <input type="checkbox" id="toggle-services" hidden>
+
+    <div class="services-list">
+      <!-- Always visible cards -->
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+        <i class="fa-solid fa-crop-simple"></i>
+        <h2>Java</h2>
+        <p>Java course covering object-oriented programming, data structures, and robust application development.</p>
+        <a href="#">Learn More</a>
+      </div>
+      
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+        <i class="fa-solid fa-snowflake"></i>
+        <h2>Machine Learning</h2>
+        <p>An ML course teaches algorithms and models that enable systems to learn from data and make predictions.</p>
+        <a href="#">Learn More</a>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+        <i class="fa-solid fa-ghost"></i>
+        <h2>Front-End</h2>
+        <p>Front-End Development with HTML, CSS, and React for building responsive and interactive websites and apps.</p>
+        <a href="#">Learn More</a>
+      </div>
+
+      <!-- Hidden cards -->
+      
+      <div class="service-card hidden-service" data-aos="fade-up" data-aos-delay="500">
+        <i class="fa-solid fa-c"></i>
+        <h2>C Programming</h2>
+        <p>Learn low-level programming with C: pointers, memory management, functions, and loops.</p>
+        <a href="#">Learn More</a>
+      </div>
+
+      <div class="service-card hidden-service" data-aos="fade-up" data-aos-delay="600">
+        <i class="fa-solid fa-chart-simple"></i>
+        <h2>Power BI</h2>
+        <p>Create data visualizations, reports, and dashboards using Power BI with DAX and data modeling.</p>
+        <a href="#">Learn More</a>
+      </div>
+
+      <div class="service-card hidden-service" data-aos="fade-up" data-aos-delay="400">
+        <i class="fa-solid fa-code"></i>
+        <h2>UI/UX</h2>
+        <p>A UI/UX course teaches the principles of user interface design and user experience to create intuitive, engaging digital products.</p>
+        <a href="#">Learn More</a>
+      </div>
+
+    </div>
+
+    <div class="show-more-btn-wrapper">
+      <label for="toggle-services" class="show-more-btn"></label>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+<!-- Portfolio Section with AOS -->
+<div id="Portfolio">
+  <div class="container" data-aos="fade-up">
+    <h1 class="sub-title">My Work</h1>
+
+    <!-- Visible Work List -->
+    <div class="work-list">
+      <div class="work" data-aos="fade-up" data-aos-delay="100">
+        <img src="pexels-r-aydin-712206441-20093614.jpg">
+        <div class="layer">
+          <h2>Smart Traffic System</h2>
+          <p>The app is an online shopping app with different varieties.</p>
+          <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="work" data-aos="fade-up" data-aos-delay="200">
+        <img src="pexels-nurunnur-30339554.jpg">
+        <div class="layer">
+          <h2>Amazon Clone</h2>
+          <p>The app is an online shopping app with different varieties.</p>
+          <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="work" data-aos="fade-up" data-aos-delay="300">
+        <img src="pexels-rpnickson-2659629.jpg">
+        <div class="layer">
+          <h2>Movie Recommendation System</h2>
+          <p>The app is an online shopping app with different varieties.</p>
+          <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden Work List using same styling -->
+    <input type="checkbox" id="toggle-portfolio" style="display: none;">
+    <div class="work-list hidden-portfolio">
+      <div class="work" data-aos="fade-up" data-aos-delay="400">
+        <img src="https://images.pexels.com/photos/3079712/pexels-photo-3079712.jpeg">
+        <div class="layer">
+          <h2>Java Projects</h2>
+          <p>Java applications with OOPs, GUI, and database integration.</p>
+          <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="work" data-aos="fade-up" data-aos-delay="500">
+        <img src="https://images.pexels.com/photos/3079712/pexels-photo-3079712.jpeg">
+        <div class="layer">
+          <h2>C Projects</h2>
+          <p>Console-based C projects with pointers and file handling.</p>
+          <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="work" data-aos="fade-up" data-aos-delay="600">
+        <img src="https://images.pexels.com/photos/3079712/pexels-photo-3079712.jpeg">
+        <div class="layer">
+          <h2>Power BI Dashboard</h2>
+          <p>Interactive reports and visualizations with Power BI.</p>
+          <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Show More Button -->
+    <div class="show-more-btn-wrapper">
+      <label for="toggle-portfolio" class="btn">See More</label>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<!-- Achievements Section with AOS -->
+<div id="Achivements">
+  <div class="container" data-aos="fade-up">
+    <h1 class="sub-title">My Achievements</h1>
+
+    <input type="checkbox" id="toggle-achivements" hidden>
+
+    <div class="achivements-list">
+      <!-- Always visible cards -->
+      <div class="achivements-card" data-aos="fade-up" data-aos-delay="100">
+        <img src="https://images.pexels.com/photos/669610/pexels-photo-669610.jpeg">
+        <div class="layer">
+          <h2>UI/UX</h2>
+          <p>Designed intuitive UI/UX for modern platforms.</p>
+          <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="achivements-card" data-aos="fade-up" data-aos-delay="200">
+        <img src="https://images.pexels.com/photos/1105379/pexels-photo-1105379.jpeg">
+        <div class="layer">
+          <h2>Web Design</h2>
+          <p>Built responsive web designs across devices.</p>
+          <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="achivements-card" data-aos="fade-up" data-aos-delay="300">
+        <img src="https://images.pexels.com/photos/6266637/pexels-photo-6266637.jpeg">
+        <div class="layer">
+          <h2>Certificate Holder</h2>
+          <p>Earned certifications in key software skills.</p>
+          <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <!-- Hidden achievements -->
+      <div class="achivements-card hidden-achivement" data-aos="fade-up" data-aos-delay="400">
+        <img src="https://images.pexels.com/photos/3585000/pexels-photo-3585000.jpeg">
+        <div class="layer">
+          <h2>Project Presentation</h2>
+          <p>Presented projects at national tech events.</p>
+          <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="achivements-card hidden-achivement" data-aos="fade-up" data-aos-delay="500">
+        <img src="https://images.pexels.com/photos/12969085/pexels-photo-12969085.jpeg">
+        <div class="layer">
+          <h2>Team Lead</h2>
+          <p>Led a team of 5 to complete a full-stack app.</p>
+          <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="achivements-card hidden-achivement" data-aos="fade-up" data-aos-delay="600">
+        <img src="https://images.pexels.com/photos/7948043/pexels-photo-7948043.jpeg">
+        <div class="layer">
+          <h2>Hackathon Winner</h2>
+          <p>Won 1st place in a 24-hour coding challenge.</p>
+          <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="show-more-achivement-btn-wrapper">
+      <label for="toggle-achivements" class="show-more-achivement-btn"></label>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<!-- CONTACT SECTION with AOS animation -->
+<div id="contact">
+  <div class="container" data-aos="fade-up">
+    <div class="row">
+      
+      <!-- Contact Left -->
+      <div class="contact-left" data-aos="fade-right" data-aos-delay="100">
+        <h1 class="sub-title">Contact Me</h1>
+        <p><i class="fas fa-paper-plane"></i> contact@example.com</p>
+        <p><i class="fas fa-phone-square-alt"></i> 7847086102</p>
+
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter-square"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+
+        <a href="Shakti_Resume.pdf" download class="btn btn2">
+          Download CV <i class="fa-solid fa-download"></i>
+        </a>
+      </div>
+
+      <!-- Contact Right -->
+      <div class="contact-right" data-aos="fade-left" data-aos-delay="200">
+        <h2 class="sub-title">
+          Let's Connect <i class="fa-solid fa-comments"></i>
+        </h2>
+
+        <form name="submit-to-google-sheet">
+          <input type="text" name="Name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+          <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
+          <button type="submit" class="btn btn2">Submit</button>
+
+          <div id="loader" class="fun-loader">
+            <span>Sending</span>
+            <div class="jumping-dots">
+              <span>.</span><span>.</span><span>.</span>
+            </div>
+          </div>
+        </form>
+
+        <!-- Inline success notice -->
+        <span id="msg">Message sent successfully!</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+  <!-- Floating popup -->
+  <div id="popup" class="popup">
+    <p>Message sent successfully!</p>
+  </div>
+
+  <!-- Footer -->
+  <div class="copyright">
+    <p>Made with <i class="fas fa-heart"></i> by Shakti</p>
+  </div>
+
+<!------back to top button--->
+<a href="#top" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
+
+
+
+
+
+<!-- ========== SCRIPTS ========== -->
+<!---- dark/light mode------>
+<script>
+
+  const toggleBtn = document.getElementById('theme-toggle');
+const body = document.body;
+const darkSection = document.getElementById('dark-portfolio');
+const lightSection = document.getElementById('light-portfolio');
+
+// Initialize theme
+let isDarkMode = true;
+
+toggleBtn.addEventListener('click', () => {
+  isDarkMode = !isDarkMode;
+
+  if (isDarkMode) {
+    body.classList.add('dark-mode');
+    body.classList.remove('light-mode');
+    toggleBtn.textContent = '🌙';
+
+    darkSection.classList.remove('hidden');
+    lightSection.classList.add('hidden');
+  } else {
+    body.classList.add('light-mode');
+    body.classList.remove('dark-mode');
+    toggleBtn.textContent = '☀️';
+
+    darkSection.classList.add('hidden');
+    lightSection.classList.remove('hidden');
+  }
+});
+
+</script>
+
+
+<script>
+  const words = ["Computer Science Student", "ML Enthusiast", "Front-End Developer"];
+  const typingElement = document.getElementById("typing");
+  let wordIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  function type() {
+    const currentWord = words[wordIndex];
+    if (isDeleting) {
+      charIndex--;
+      typingElement.textContent = currentWord.substring(0, charIndex);
+    } else {
+      charIndex++;
+      typingElement.textContent = currentWord.substring(0, charIndex);
+    }
+
+    if (!isDeleting && charIndex === currentWord.length) {
+      setTimeout(() => {
+        isDeleting = true;
+        type();
+      }, 2000); // delay after full word
+      return;
+    }
+
+    if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+    }
+
+    setTimeout(type, isDeleting ? 50 : 100); // typing and deleting speed
+  }
+
+  type();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+  <script>
+    /* Intersection observer for animations (unchanged) */
+    const observer = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            if (entry.target.classList.contains('about-col-1'))
+              entry.target.classList.add('animate__glowZoom');
+            else if (entry.target.classList.contains('about-col-2'))
+              entry.target.classList.add('animate__slideInRight');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+    observer.observe(document.querySelector('.about-col-1'));
+    observer.observe(document.querySelector('.about-col-2'));
+
+    /* Tab switcher (unchanged) */
+    const tabLinks = document.getElementsByClassName('tab-links');
+    const tabContents = document.getElementsByClassName('tab-contents');
+    function openTab(tabName) {
+      for (let tl of tabLinks) tl.classList.remove('active-link');
+      for (let tc of tabContents) tc.classList.remove('active-tab');
+      event.currentTarget.classList.add('active-link');
+      document.getElementById(tabName).classList.add('active-tab');
+    }
+
+    /* Mobile menu */
+    const sidemenu = document.getElementById('sidemenu');
+    function openmenu()  { sidemenu.style.right = '0'; }
+    function closemenu() { sidemenu.style.right = '-200px'; }
+
+    /* =========  Google‑Sheet form handler ========= */
+    const scriptURL =
+    'https://script.google.com/macros/s/AKfycbwyNRvpzb_OnQoy2ofFOASAPMAD-N6q15TswCTSWbVwSi8cBcx3maSel_ZyqqLX56WZ/exec';
+
+  const form   = document.forms['submit-to-google-sheet'];
+  const msg    = document.getElementById('msg');
+  const popup  = document.getElementById('popup');
+  const loader = document.getElementById('loader');     // ① NEW
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    loader.classList.add('active');                     // ②‑a show spinner
+
+    fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+      .then(() => {
+        loader.classList.remove('active');              // ②‑b hide spinner
+
+        /* --- existing success flow --- */
+        msg.style.display = 'block';        // inline text
+        popup.classList.add('show');        // popup
+        document.getElementById('ding-sound').play();
+        form.reset();
+
+        setTimeout(() => {                  // hide after 3 s
+          popup.classList.remove('show');
+          msg.style.display = 'none';
+        }, 3000);
+      })
+      .catch(err => {
+        loader.classList.remove('active');              // ②‑c hide on error
+        console.error('Form error:', err);
+      });
+  });
+  </script>
+
+  <!-----------------Back to top button----------------->
+
+  <script>
+  const backToTopBtn = document.getElementById("backToTop");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > window.innerHeight * 0.9) { // past 1st page
+      backToTopBtn.classList.add("show");
+    } else {
+      backToTopBtn.classList.remove("show");
+    }
+  });
+</script>
+
+<!-- AOS Animation Script -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+</script>
+
+
+
+
+
+</body>
+</html>
