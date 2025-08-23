@@ -35,10 +35,20 @@
                     <a href="#contact" class="nav-link">Contact</a>
                 </li>
             </ul>
+
+            <!-- Toggle Button -->
+            <button id="mode-toggle" class="circle-toggle">
+  🌙
+</button>
+
+
+
             <div class="hamburger" id="hamburger">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
+
+                
             </div>
         </div>
     </nav>
@@ -509,6 +519,35 @@
     </div>
 
     <!-- Scripts -->
+
+
+  <script>
+  const toggleBtn = document.getElementById("mode-toggle");
+
+  // Show the icon for the mode you will switch to
+  if (window.location.pathname.includes("index2.html")) {
+    toggleBtn.textContent = "🌙"; // Light mode → show moon to switch to dark
+  } else {
+    toggleBtn.textContent = "☀️"; // Dark mode → show sun to switch to light
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    const hash = window.location.hash; // Preserve section anchor
+    const basePath = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf("/") + 1);
+
+    if (window.location.pathname.includes("index2.html")) {
+      window.location.href = basePath + "index.html" + hash;
+    } else {
+      window.location.href = basePath + "index2.html" + hash;
+    }
+  });
+</script>
+
+
+
+
+
+
     <script>
         // Simple and reliable JavaScript - no external dependencies
         

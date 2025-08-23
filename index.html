@@ -21,22 +21,7 @@
       <nav>
         <!-- Replace absolute Windows paths with relative URLs when deploying -->
         <img src="Screenshot 2025-06-04 100621.png" class="logo" alt="Portfolio Logo" />
-        
-        <body class="dark-mode">
-  <!-- 🌙 Your Dark Mode Portfolio -->
-  <div id="dark-portfolio" class="portfolio-section">
-    <h1>🌑 Welcome to My Dark Portfolio</h1>
-    <p>This is the dark version of my portfolio.</p>
-  </div>
 
-  <!-- ☀️ Your Light Mode Portfolio -->
-  <div id="light-portfolio" class="portfolio-section hidden">
-    <h1>🌞 Welcome to My Light Portfolio</h1>
-    <p>This is the light version of my portfolio.</p>
-  </div>
-
-  <!-- 🌙 / ☀️ Toggle Button -->
-  <button id="theme-toggle" aria-label="Toggle Theme">🌙</button>
 
         <ul id="sidemenu">
           <li><a href="#header" class="active">Home</a></li>
@@ -50,7 +35,12 @@
         <i class="fas fa-times" onclick="closemenu()"></i>
         <i class="fas fa-bars"  onclick="openmenu()"></i>
 
-        
+        <!-- Toggle Button -->
+<button id="mode-toggle" class="circle-toggle">
+  🌙
+</button>
+
+
       </nav>
 
       <div class="typing-container">
@@ -413,38 +403,28 @@
 
 
 <!-- ========== SCRIPTS ========== -->
-<!---- dark/light mode------>
 <script>
+  const toggleBtn = document.getElementById("mode-toggle");
 
-  const toggleBtn = document.getElementById('theme-toggle');
-const body = document.body;
-const darkSection = document.getElementById('dark-portfolio');
-const lightSection = document.getElementById('light-portfolio');
-
-// Initialize theme
-let isDarkMode = true;
-
-toggleBtn.addEventListener('click', () => {
-  isDarkMode = !isDarkMode;
-
-  if (isDarkMode) {
-    body.classList.add('dark-mode');
-    body.classList.remove('light-mode');
-    toggleBtn.textContent = '🌙';
-
-    darkSection.classList.remove('hidden');
-    lightSection.classList.add('hidden');
+  // Show the icon for the mode you will switch to
+  if (window.location.pathname.includes("index2.html")) {
+    toggleBtn.textContent = "🌙"; // Light mode → show moon to switch to dark
   } else {
-    body.classList.add('light-mode');
-    body.classList.remove('dark-mode');
-    toggleBtn.textContent = '☀️';
-
-    darkSection.classList.add('hidden');
-    lightSection.classList.remove('hidden');
+    toggleBtn.textContent = "☀️"; // Dark mode → show sun to switch to light
   }
-});
 
+  toggleBtn.addEventListener("click", () => {
+    const hash = window.location.hash; // Preserve section anchor
+    const basePath = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf("/") + 1);
+
+    if (window.location.pathname.includes("index2.html")) {
+      window.location.href = basePath + "index.html" + hash;
+    } else {
+      window.location.href = basePath + "index2.html" + hash;
+    }
+  });
 </script>
+
 
 
 <script>
@@ -456,32 +436,27 @@ toggleBtn.addEventListener('click', () => {
 
   function type() {
     const currentWord = words[wordIndex];
-    if (isDeleting) {
-      charIndex--;
-      typingElement.textContent = currentWord.substring(0, charIndex);
-    } else {
+    typingElement.textContent = currentWord.substring(0, charIndex);
+
+    if (!isDeleting && charIndex < currentWord.length) {
       charIndex++;
-      typingElement.textContent = currentWord.substring(0, charIndex);
+    } else if (isDeleting && charIndex > 0) {
+      charIndex--;
     }
 
     if (!isDeleting && charIndex === currentWord.length) {
-      setTimeout(() => {
-        isDeleting = true;
-        type();
-      }, 2000); // delay after full word
-      return;
-    }
-
-    if (isDeleting && charIndex === 0) {
+      setTimeout(() => isDeleting = true, 1500); // pause before deleting
+    } else if (isDeleting && charIndex === 0) {
       isDeleting = false;
       wordIndex = (wordIndex + 1) % words.length;
     }
 
-    setTimeout(type, isDeleting ? 50 : 100); // typing and deleting speed
+    setTimeout(type, isDeleting ? 50 : 100);
   }
 
   type();
 </script>
+
 
 
 

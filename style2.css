@@ -1263,3 +1263,37 @@ section {
     transform: translateY(-10px);
   }
 }
+
+
+/* dark/light*/
+.circle-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: none;
+  background: #222;
+  color: #f1c40f;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  z-index: 2000;
+}
+
+.circle-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+}
+
+/* Light mode look */
+body.light-mode .circle-toggle {
+  background: #fff;
+  color: #222;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
